@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 rounded-4 glass">
+  <h1 class="mb-2">Student Attendance System</h1>
+  <p class="opacity-75 mb-4">A web app built with Python (Flask) + SQL (SQLite).</p>
+
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" href="{{ url_for('students') }}">Manage Students</a>
+    <a class="btn btn-info text-dark" href="{{ url_for('attendance') }}">Mark Attendance</a>
+    <a class="btn btn-outline-light" href="{{ url_for('report') }}">Generate Report</a>
+  </div>
+
+  <hr class="border-light opacity-25 my-4">
+  <h5>Total students: {{ total_students }}</h5>
+</div>
+{% endblock %}

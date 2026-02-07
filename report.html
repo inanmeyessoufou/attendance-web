@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 rounded-4 glass">
+  <h3 class="mb-3">Student Report</h3>
+
+  <form method="post" class="d-flex gap-2 flex-wrap mb-4">
+    <select class="form-select" name="student_id" required style="max-width: 420px;">
+      {% for s in students %}
+        <option value="{{ s[0] }}">{{ s[0] }} - {{ s[1] }} ({{ s[2] }})</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">Generate</button>
+  </form>
+
+  {% if report %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="p-3 rounded-4 glass">
+          <h5>{{ report.student_id }} — {{ report.name }}</h5>
+          <p class="opacity-75 mb-1">Class: {{ report.class_name }}</p>
+          <p class="opacity-75 mb-0">Attendance %: <b>{{ report.percent }}%</b></p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="p-3 rounded-4 glass">
+          <p class="mb-1">Total Marked: <b>{{ report.total }}</b></p>
+          <p class="mb-1">Present: <b>{{ report.present }}</b></p>
+          <p class="mb-1">Absent: <b>{{ report.absent }}</b></p>
+          <p class="mb-0">Late: <b>{{ report.late }}</b></p>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
